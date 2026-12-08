@@ -1,0 +1,29 @@
+{
+  "question": "Can learned patch pooling improve image-quality ranking under a fixed frozen encoder?",
+  "modality": "image",
+  "manifest": "../.runs/koniq-data/manifest.csv",
+  "encoder": {
+    "kind": "dinov2",
+    "repo": "../.runs/dinov2",
+    "weights": "../.runs/dinov2_vits14_pretrain.pth",
+    "patch_size": 224,
+    "device": "auto"
+  },
+  "research": {
+    "providers": ["arxiv", "semantic_scholar"],
+    "queries": ["image quality assessment", "blind image quality"],
+    "results_per_query": 6,
+    "full_text_limit": 2,
+    "inspect_github": true,
+    "planner": "rules"
+  },
+  "training": {
+    "epochs": 24,
+    "batch_size": 32,
+    "max_trials": 2,
+    "pilot_seed": 42,
+    "final_seeds": [71, 137, 383],
+    "min_delta": 0.005,
+    "seconds_per_run": 480
+  }
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsiiqa"
+version = "0.1.0"
+description = "Evidence-grounded image and video quality research workflows"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+media = ["Pillow>=10", "opencv-python-headless>=4.8"]
+papers = ["pypdf>=5"]
+dino = ["torch>=2.4", "Pillow>=10"]
+
+[project.scripts]
+rsiiqa = "rsiiqa.cli:main"
+
+[tool.setuptools]
+packages = ["rsiiqa"]
+
+[tool.setuptools.package-data]
+rsiiqa = ["catalog.json"]

@@ -1,0 +1,20 @@
+{
+  "question": "Does content-dependent temporal patch pooling improve video-quality ranking?",
+  "modality": "video",
+  "manifest": "../.runs/vqa-data/manifest.csv",
+  "encoder": {"kind": "handcrafted", "patch_size": 224, "frames": 8},
+  "research": {
+    "providers": ["arxiv"],
+    "queries": ["video quality assessment", "blind video quality"],
+    "results_per_query": 6,
+    "full_text_limit": 2,
+    "inspect_github": true,
+    "planner": "rules"
+  },
+  "training": {
+    "epochs": 24,
+    "max_trials": 2,
+    "final_seeds": [71, 137, 383],
+    "seconds_per_run": 480
+  }
+}

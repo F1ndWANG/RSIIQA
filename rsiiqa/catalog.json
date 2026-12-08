@@ -1,0 +1,26 @@
+[
+  {
+    "id": "arxiv:1612.01697",
+    "title": "Deep Neural Networks for No-Reference and Full-Reference Image Quality Assessment",
+    "url": "https://arxiv.org/abs/1612.01697",
+    "doi": "10.1109/TIP.2017.2760518",
+    "modality": "image",
+    "abstract": "The paper compares models that learn local image quality and optionally learn nonnegative local weights to aggregate patch-level estimates into a global score.",
+    "modules": [
+      {"name": "Patch score and weighting", "input": "image patch features", "output": "local scores and relative weights", "evidence": "https://arxiv.org/abs/1612.01697", "status": "curated paper summary"}
+    ],
+    "tags": ["patch", "pooling", "weighting", "reference"]
+  },
+  {
+    "id": "arxiv:2207.02595",
+    "title": "FAST-VQA: Efficient End-to-End Video Quality Assessment with Fragment Sampling",
+    "url": "https://arxiv.org/abs/2207.02595",
+    "modality": "video",
+    "abstract": "Grid Mini-patch Sampling spatially assembles patches and aligns patches over time. FANet processes the fragments to predict video quality.",
+    "modules": [
+      {"name": "get_spatial_fragments", "input": "RGB video [C,T,H,W]", "output": "fragment [C,T,224,224] under the KoNViD FAST-VQA-B config", "evidence": "https://github.com/VQAssessment/FAST-VQA-and-FasterVQA/blob/8db452e2caa5d5d4da507bcf577c19b8114f2ebd/fastvqa/datasets/fusion_datasets.py#L25", "status": "curated code reference"},
+      {"name": "VQAHead", "input": "video feature map", "output": "local quality score map", "evidence": "https://github.com/VQAssessment/FAST-VQA-and-FasterVQA/blob/8db452e2caa5d5d4da507bcf577c19b8114f2ebd/fastvqa/models/head.py#L17-L37", "status": "curated code reference"}
+    ],
+    "tags": ["patch", "pooling", "fragment", "temporal"]
+  }
+]
